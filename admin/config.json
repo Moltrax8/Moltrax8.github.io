@@ -1013,6 +1013,67 @@
               "widget": "string"
             }
           ]
+        },
+        {
+          "name": "shelf_page",
+          "label": "Shelf page text",
+          "file": "/src/data/editable/shelf-page.json",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Page title",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "description",
+              "label": "Introduction",
+              "widget": "text",
+              "required": false
+            },
+            {
+              "name": "emptyText",
+              "label": "Empty message",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "allLabel",
+              "label": "All label",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "filmLabel",
+              "label": "Films label",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "seriesLabel",
+              "label": "Series label",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "manhwaLabel",
+              "label": "Manhwa label",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "filterLabel",
+              "label": "Filter accessibility label",
+              "widget": "string",
+              "required": false
+            },
+            {
+              "name": "noResults",
+              "label": "Empty category message",
+              "widget": "string",
+              "required": false
+            }
+          ]
         }
       ]
     },
@@ -1357,6 +1418,115 @@
           "name": "body",
           "label": "Article",
           "widget": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "shelf",
+      "label": "Shelf — films, series & manhwa",
+      "label_singular": "Shelf entry",
+      "file": "/src/data/shelf.json",
+      "identifier_field": "title",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Title",
+          "widget": "string",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "label": "Type",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Film",
+              "value": "film"
+            },
+            {
+              "label": "Series",
+              "value": "series"
+            },
+            {
+              "label": "Manhwa",
+              "value": "manhwa"
+            }
+          ],
+          "required": true
+        },
+        {
+          "name": "status",
+          "label": "Watch / read status",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Completed",
+              "value": "completed"
+            },
+            {
+              "label": "In progress",
+              "value": "in-progress"
+            },
+            {
+              "label": "Planned",
+              "value": "planned"
+            },
+            {
+              "label": "Dropped",
+              "value": "dropped"
+            }
+          ],
+          "default": "completed",
+          "required": true
+        },
+        {
+          "name": "year",
+          "label": "Release year (optional)",
+          "widget": "number",
+          "value_type": "int",
+          "min": 1880,
+          "max": 2200,
+          "required": false
+        },
+        {
+          "name": "rating",
+          "label": "Personal rating / 10 (optional)",
+          "widget": "number",
+          "value_type": "int",
+          "min": 1,
+          "max": 10,
+          "required": false
+        },
+        {
+          "name": "image",
+          "label": "Cover / poster — upload image",
+          "widget": "image",
+          "required": false
+        },
+        {
+          "name": "imageUrl",
+          "label": "Alternative HTTPS image URL (optional)",
+          "widget": "string",
+          "required": false,
+          "hint": "Use only an image you have permission to display. An uploaded poster takes priority."
+        },
+        {
+          "name": "notes",
+          "label": "Personal notes (optional)",
+          "widget": "text",
+          "required": false
+        },
+        {
+          "name": "url",
+          "label": "Reference link (optional)",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "visible",
+          "label": "Publish entry",
+          "widget": "boolean",
+          "default": true
         }
       ]
     }
