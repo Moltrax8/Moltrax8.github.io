@@ -1427,16 +1427,23 @@
       "label_singular": "Shelf entry",
       "file": "/src/data/shelf.json",
       "identifier_field": "title",
+      "summary": "{{fields.title | default('{{fields.catalog.title}}')}}",
       "fields": [
         {
+          "name": "catalog",
+          "label": "Find a movie or TV show",
+          "widget": "shelf-catalog",
+          "required": false
+        },
+        {
           "name": "title",
-          "label": "Title",
+          "label": "Title override / manual title",
           "widget": "string",
-          "required": true
+          "required": false
         },
         {
           "name": "kind",
-          "label": "Type",
+          "label": "Type override / manual type",
           "widget": "select",
           "options": [
             {
@@ -1452,7 +1459,7 @@
               "value": "manhwa"
             }
           ],
-          "required": true
+          "required": false
         },
         {
           "name": "status",

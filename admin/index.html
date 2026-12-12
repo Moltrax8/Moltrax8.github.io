@@ -8,6 +8,7 @@
   <meta name="theme-color" content="#0B1016" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link href="/admin/config.json" type="application/json" rel="cms-config-url" />
+  <link href="/admin/shelf-search.css" rel="stylesheet" />
   <title>Moltrax — Content Manager</title>
   <style>
     html, body { margin:0; min-height:100%; background:#0B1016; color:#DCE6EE; }
@@ -19,6 +20,8 @@
   <!-- Sveltia CMS only edits GitHub after authenticating with write access.
        This page itself is publicly reachable, but it grants no write access.
        No credentials are hard-coded or checked into this repository. -->
+  <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://unpkg.com/@sveltia/cms@0.250.2/dist/sveltia-cms.js" defer></script>
+  <script type="module" src="/admin/shelf-editor.mjs"></script>
 </body>
 </html>

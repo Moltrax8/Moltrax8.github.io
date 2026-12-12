@@ -1,0 +1,23 @@
+.shelf-lookup { display:grid; gap:.65rem; }
+.shelf-lookup-controls { display:flex; flex-wrap:wrap; gap:.5rem; }
+.shelf-lookup-controls input { flex:1 1 12rem; min-width:0; }
+.shelf-lookup :is(input,select,button) {
+  padding:.5rem .65rem;
+  min-height:40px;
+  border:1px solid color-mix(in srgb,currentColor 28%,transparent);
+  border-radius:.45rem;
+  background:Canvas;
+  color:CanvasText;
+  font:inherit;
+}
+.shelf-lookup button:not(:disabled) { cursor:pointer; }
+.shelf-lookup button:hover:not(:disabled) { background:color-mix(in srgb, CanvasText 8%, Canvas); }
+.shelf-lookup button:disabled { opacity:.55; }
+.shelf-lookup :focus-visible { outline:2px solid Highlight; outline-offset:2px; }
+.shelf-lookup-results { display:grid; gap:.35rem; list-style:none; max-height:20rem; overflow:auto; padding:.15rem; margin:0; }
+.shelf-lookup-results button { display:grid; width:100%; text-align:start; }
+.shelf-lookup-selected { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem; padding:.65rem; border:1px solid color-mix(in srgb,currentColor 28%,transparent); border-radius:.55rem; }
+.shelf-lookup-selected div { flex:1 1 10rem; }
+.shelf-lookup-selected img { object-fit:contain; }
+.shelf-lookup :is(.shelf-lookup-results,.shelf-lookup-selected) span { display:block; font-size:.85em; }
+.shelf-lookup-status { margin:0; font-size:.9em; }
