@@ -1,3 +1,16 @@
+.shelf-detail {
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  color:CanvasText;
+  background:Canvas;
+  border:1px solid color-mix(in srgb,currentColor 28%,transparent);
+  border-radius:.45rem;
+  padding:.5rem .65rem;
+  min-height:42px;
+  font:inherit;
+}
+.shelf-detail:focus-visible { outline:2px solid Highlight; outline-offset:2px; }
 .shelf-lookup { display:grid; gap:.65rem; }
 .shelf-lookup-controls { display:flex; flex-wrap:wrap; gap:.5rem; }
 .shelf-lookup-controls input { flex:1 1 12rem; min-width:0; }

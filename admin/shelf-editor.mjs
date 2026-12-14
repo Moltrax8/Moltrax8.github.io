@@ -4,6 +4,70 @@ document.addEventListener('DOMContentLoaded', () => {
   const { CMS, html } = window;
   const { useEffect, useRef, useState } = CMS.React;
 
+  // Each control writes its own CMS field. Sveltia uses the top-level title
+  // for the entry identity, list and commit message, even in a file collection.
+  function DetailControl({ entry, field, value, onChange, forID }) {
+    const name = field.get('name');
+    const catalog = entry?.getIn(['data', 'catalog']);
+    const source = catalog?.toJS?.() ?? catalog;
+    const imported = source?.[name];
+    const previous = useRef(undefined);
+    useEffect(() => {
+      const before = previous.current;
+      previous.current = imported;
+      // A new selection replaces previous automatic values, never handwritten overrides.
+      if (before === imported) return;
+      if (value != null && String(value).trim() && value !== before) return;
+      const next = imported ?? (name === 'year' ? null : '');
+      if (next !== value) onChange(next);
+    }, [imported, source?.id]);
+
+    const input = event => {
+      const next = event.target.value;
+      onChange(name === 'year' ? (next === '' ? null : Number(next)) : next);
+    };
+    if (name === 'kind') return html`
+      <select className="shelf-detail" id=${forID} value=${value ?? ''} onChange=${input} required>
+        <option value="">Choose a type</option>
+        <option value="film">Film</option>
+        <option value="series">Series</option>
+        <option value="manhwa">Manhwa</option>
+      </select>`;
+    if (name === 'year') return html`
+      <input className="shelf-detail" id=${forID} type="number" min="1880" max="2200" step="1"
+        value=${value ?? ''} onChange=${input} />`;
+    return html`<input className="shelf-detail" id=${forID} type=${name === 'url' ? 'url' : 'text'}
+      value=${value ?? ''} required=${name === 'title'} onChange=${input} />`;
+  }
+
+  function saveShelf({ entry }) {
+    if (entry.get('collection') !== 'shelf') return;
+    let data = entry.get('data');
+    const raw = data.get('catalog');
+    const source = raw?.toJS?.() ?? raw;
+    if (!source) data = data.delete('catalog');
+    const title = String(data.get('title') || source?.title || '').trim();
+    const kind = data.get('kind') || source?.kind;
+    if (!title || !['film', 'series', 'manhwa'].includes(kind))
+      throw new Error('Select a search result or enter a title and type before saving.');
+    data = data.set('title', title).set('kind', kind);
+    const year = data.get('year') || source?.year;
+    if (year != null && year !== '') {
+      if (!Number.isInteger(year) || year < 1880 || year > 2200)
+        throw new Error('Enter a release year from 1880 to 2200.');
+      data = data.set('year', year);
+    }
+    const link = String(data.get('url') || source?.url || '').trim();
+    if (link) {
+      let target;
+      try { target = new URL(link); } catch {}
+      if (!target || target.protocol !== 'https:' || target.username || target.password)
+        throw new Error('Enter an HTTPS reference link without login details.');
+      data = data.set('url', link);
+    }
+    return data;
+  }
+
   function CatalogControl({ value, onChange, forID }) {
     const existing = value?.toJS?.() ?? value;
     const [query, setQuery] = useState('');
@@ -74,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <button type="button" disabled=${busy} onClick=${() => run(signal => selectCatalog(item, signal), 'Fetching details…', record => {
               onChange(record);
               setResults([]);
-              setMessage('Details added to the draft. Save to publish the entry.');
+              setMessage('Details imported. Review the fields below and save to publish.');
             })}><strong>${item.title}</strong><span>${detail(item)}</span></button>
           </li>`)}
         </ul>`}
@@ -87,5 +151,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   CMS.registerFieldType('shelf-catalog', CatalogControl);
+  CMS.registerFieldType('shelf-detail', DetailControl);
+  CMS.registerEventListener({ name: 'preSave', handler: saveShelf });
   CMS.init();
 }, { once: true });

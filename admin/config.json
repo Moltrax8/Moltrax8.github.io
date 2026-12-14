@@ -1427,7 +1427,7 @@
       "label_singular": "Shelf entry",
       "file": "/src/data/shelf.json",
       "identifier_field": "title",
-      "summary": "{{fields.title | default('{{fields.catalog.title}}')}}",
+      "summary": "{{fields.title}}",
       "fields": [
         {
           "name": "catalog",
@@ -1437,29 +1437,15 @@
         },
         {
           "name": "title",
-          "label": "Title override / manual title",
-          "widget": "string",
-          "required": false
+          "label": "Title",
+          "widget": "shelf-detail",
+          "required": true
         },
         {
           "name": "kind",
-          "label": "Type override / manual type",
-          "widget": "select",
-          "options": [
-            {
-              "label": "Film",
-              "value": "film"
-            },
-            {
-              "label": "Series",
-              "value": "series"
-            },
-            {
-              "label": "Manhwa",
-              "value": "manhwa"
-            }
-          ],
-          "required": false
+          "label": "Type",
+          "widget": "shelf-detail",
+          "required": true
         },
         {
           "name": "status",
@@ -1489,10 +1475,7 @@
         {
           "name": "year",
           "label": "Release year (optional)",
-          "widget": "number",
-          "value_type": "int",
-          "min": 1880,
-          "max": 2200,
+          "widget": "shelf-detail",
           "required": false
         },
         {
@@ -1526,7 +1509,7 @@
         {
           "name": "url",
           "label": "Reference link (optional)",
-          "widget": "string",
+          "widget": "shelf-detail",
           "required": false
         },
         {
