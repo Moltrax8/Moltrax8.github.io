@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#211d18"/>
-  <path d="M13 45V19h6l10 15 10-15h6v26h-6V29L29 43 19 29v16z" fill="#fff3e2"/>
-  <circle cx="51" cy="42" r="3.5" fill="#ff7046"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 22" shape-rendering="crispEdges">
+  <path fill="#080d22" d="M1 1h4v2h3v2h8V3h3V1h4v14h-2v3h-4v2h-3v2h-4v-2H7v-2H3v-3H1z"/>
+  <path fill="#ff9750" d="M2 2h2v2h3v2h10V4h3V2h2v10h-2v3h-4v2H8v-2H4v-3H2z"/>
+  <path fill="#ffcf76" d="M2 2h2v2H2zm18 0h2v2h-2zM7 6h10v2H7z"/>
+  <path fill="#a2363e" d="M3 5h2v2h2v2H3zm18 0h-2v2h-2v2h4z"/>
+  <path fill="#fff2cb" d="M2 12h4v2h4v1h4v-1h4v-2h4v3h-2v2h-4v2h-3v2h-2v-2H8v-2H4v-2H2z"/>
+  <path fill="#0a1127" d="M6 11h2v3H6zm10 0h2v3h-2zm-6 4h4v2h-1v1h-2v-1h-1z"/>
 </svg>
