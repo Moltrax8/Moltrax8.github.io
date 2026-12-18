@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Moltrax Music · Interactive preview</title>
+  <link rel="icon" href="nocturne.svg">
+  <link rel="stylesheet" href="preview.css">
+  <script src="preview.js" type="module"></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <header>
+    <strong>Moltrax Music</strong>
+    <button type="button" aria-label="Use light player" aria-pressed="false">Light player</button>
+  </header>
+  <div id="dock" aria-hidden="true"></div>
+  <music-sample theme="dark" src="https://demo.invalid/music" dock="dock"></music-sample>
+  <p>Drag the panel · Sample tracks · No audio</p>
+  <noscript>Enable JavaScript to try moving the music panel.</noscript>
+</body>
+</html>

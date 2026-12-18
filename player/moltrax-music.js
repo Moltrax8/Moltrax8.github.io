@@ -86,6 +86,14 @@ class MoltraxMusic extends HTMLElement {
     if(await this.ready && !session.signal.aborted)this.start(session.signal);
   }
   disconnectedCallback(){this.session?.abort();}
+  async readFeed(url,signal){
+    const response=await fetch(url,{cache:'no-store',credentials:'omit',mode:'cors',redirect:'error',referrerPolicy:'no-referrer',signal});
+    if(!response.ok)throw Error();
+    return response.json();
+  }
+  artwork(song,url){
+    return /^[a-f0-9]{64}$/.test(song.cover)?new URL('/art/'+song.cover+'.jpg',url).href:'';
+  }
   start(signal){
     const host=this;
     let url;
@@ -113,7 +121,7 @@ class MoltraxMusic extends HTMLElement {
     observe.observe(doc,{attributes:true,attributeFilter:['data-theme','data-scene','data-still']});
     observe.observe(this,{attributes:true,attributeFilter:['theme']});
     on(dark,'change',scheme);on(reduced,'change',scheme);scheme();
-    const key='moltrax-music:position:1';
+    const key='moltrax-music:position:1'+(host.localName==='music-sample'?':sample':'');
     let preferences={};
     try{preferences=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
     const save=()=>{
@@ -127,7 +135,7 @@ class MoltraxMusic extends HTMLElement {
     let available=false, request, next=0, expire=0, tick=0, retry=30000, lastSong='', lastList='';
     let liveUntil=0, start=0,live=null,prior=[];
     let pendingFrame=0,settle,entrance,suppressClick=0;
-    const cover=s=>/^[a-f0-9]{64}$/.test(s.cover)?new URL('/art/'+s.cover+'.jpg',url).href:'';
+    const cover=s=>host.artwork(s,url);
     const search=s=>'https://open.spotify.com/search/'+encodeURIComponent(s.title+' '+s.artist);
     function place(x,y){
       coords={x:clamp(Math.round(x),0,limit.x),y:clamp(Math.round(y),0,limit.y)};
@@ -414,9 +422,7 @@ class MoltraxMusic extends HTMLElement {
       const timer=window.setTimeout(()=>current.abort(),6500);
       let delay=retry;
       try{
-        const response=await fetch(url,{cache:'no-store',credentials:'omit',mode:'cors',redirect:'error',referrerPolicy:'no-referrer',signal:current.signal});
-        if(!response.ok)throw Error();
-        const data=await response.json();
+        const data=await host.readFeed(url,current.signal);
         if(current!==request||current.signal.aborted)return;
         if(!Array.isArray(data?.recent))throw Error();
         const ttl=clamp(Number(data.ttl)||0,0,90);
