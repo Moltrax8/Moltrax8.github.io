@@ -1,1 +1,0 @@
-import{t as e}from"./collection-filter.DFE_NGGs.js";e(`project-filters`,`#project-list [data-collection-kind]`,`project-filter-status`);

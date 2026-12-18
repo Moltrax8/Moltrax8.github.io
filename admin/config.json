@@ -1423,15 +1423,15 @@
     },
     {
       "name": "shelf",
-      "label": "Shelf — films, series & manhwa",
+      "label": "Shelf — watch & read",
       "label_singular": "Shelf entry",
       "file": "/src/data/shelf.json",
       "identifier_field": "title",
-      "summary": "{{fields.title}}",
+      "summary": "{{fields.title}} · {{fields.year}} · {{fields.status}}",
       "fields": [
         {
           "name": "catalog",
-          "label": "Find a movie or TV show",
+          "label": "Find a film, series or anime",
           "widget": "shelf-catalog",
           "required": false
         },
@@ -1450,32 +1450,28 @@
         {
           "name": "status",
           "label": "Watch / read status",
-          "widget": "select",
-          "options": [
-            {
-              "label": "Completed",
-              "value": "completed"
-            },
-            {
-              "label": "In progress",
-              "value": "in-progress"
-            },
-            {
-              "label": "Planned",
-              "value": "planned"
-            },
-            {
-              "label": "Dropped",
-              "value": "dropped"
-            }
-          ],
+          "widget": "shelf-detail",
           "default": "completed",
-          "required": true
+          "required": true,
+          "hint": "Completed fills known totals. Planned resets watched episodes or read chapters to zero."
         },
         {
-          "name": "year",
-          "label": "Release year (optional)",
-          "widget": "shelf-detail",
+          "name": "activity",
+          "label": "Watch / read activity",
+          "widget": "shelf-activity",
+          "required": false
+        },
+        {
+          "name": "visible",
+          "label": "Publish entry",
+          "widget": "boolean",
+          "default": true
+        },
+        {
+          "name": "favorite",
+          "label": "Favorite",
+          "widget": "boolean",
+          "default": false,
           "required": false
         },
         {
@@ -1485,6 +1481,30 @@
           "value_type": "int",
           "min": 1,
           "max": 10,
+          "required": false
+        },
+        {
+          "name": "year",
+          "label": "Release year (optional)",
+          "widget": "shelf-detail",
+          "required": false
+        },
+        {
+          "name": "genres",
+          "label": "Genres",
+          "widget": "shelf-detail",
+          "required": false
+        },
+        {
+          "name": "originalTitle",
+          "label": "Other title",
+          "widget": "shelf-detail",
+          "required": false
+        },
+        {
+          "name": "url",
+          "label": "Reference link (optional)",
+          "widget": "shelf-detail",
           "required": false
         },
         {
@@ -1507,16 +1527,27 @@
           "required": false
         },
         {
-          "name": "url",
-          "label": "Reference link (optional)",
-          "widget": "shelf-detail",
-          "required": false
+          "name": "showNotes",
+          "label": "Publish personal notes",
+          "widget": "boolean",
+          "required": false,
+          "default": false
         },
         {
-          "name": "visible",
-          "label": "Publish entry",
-          "widget": "boolean",
-          "default": true
+          "name": "seriesName",
+          "label": "Group separate releases under this title",
+          "widget": "string",
+          "required": false,
+          "hint": "Only for separately listed parts or seasons. Use the same name on every related release."
+        },
+        {
+          "name": "sequence",
+          "label": "Order within the group",
+          "widget": "number",
+          "value_type": "int",
+          "min": 1,
+          "max": 1000,
+          "required": false
         }
       ]
     }

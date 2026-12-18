@@ -34,3 +34,26 @@
 .shelf-lookup-selected img { object-fit:contain; }
 .shelf-lookup :is(.shelf-lookup-results,.shelf-lookup-selected) span { display:block; font-size:.85em; }
 .shelf-lookup-status { margin:0; font-size:.9em; }
+
+.shelf-lookup { color-scheme:light dark; }
+.shelf-lookup * { box-sizing:border-box; min-width:0; max-width:100%; }
+.shelf-lookup-results button { align-items:center; grid-template-columns:54px minmax(0,1fr); gap:12px; }
+.shelf-lookup :is(.shelf-lookup-results,.shelf-lookup-selected) img { object-fit:cover; border-radius:4px; flex-shrink:0; }
+.shelf-lookup-results button>span { font-size:1rem!important; }
+.shelf-lookup-results button strong { display:block; margin-bottom:3px; }
+.shelf-lookup .missing-cover { font-size:.75em; }
+.shelf-lookup small { font-size:.85em; opacity:.9; }
+.shelf-lookup p { margin:.25rem 0; }
+.shelf-lookup label { display:grid; gap:5px; flex:1 1 72px; font-size:.92rem; }
+.shelf-lookup label input { width:100%; }
+.shelf-lookup details { width:100%; flex:1 0 100%; }
+.shelf-lookup details summary { cursor:pointer; padding:.6rem 0; }
+.shelf-lookup details button { margin:.45rem 0; }
+.watch-progress .progress-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr)); gap:12px; }
+.watch-progress .progress-seasons { display:grid; gap:14px; max-height:375px; overflow:auto; padding:4px .6rem 4px 4px; }
+.watch-progress .progress-season { display:flex; flex-wrap:wrap; gap:4px 8px; align-items:end; border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent); }
+.watch-progress .progress-season label:has(select) { flex:1.6 1 110px; }
+.watch-progress .progress-season img { object-fit:cover; border-radius:3px; }
+.watch-progress .progress-season details { font-size:.9em; }
+.watch-progress .progress-season details label { margin:0; }
+.watch-progress [role="alert"] { color:light-dark(#a32217,#ffada0); }
