@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Invoice review · InvoiceTrax</title><style>
+:root{color-scheme:light;--ink:#142f48;--muted:#4a6073;--line:#d5dfe7;--blue:#1b54c5}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f8;font:15px/1.48 "Segoe UI",Inter,"DejaVu Sans",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:0 36px 30px}
+header,.group,.heading,footer,.tag{display:flex;align-items:center;gap:12px}
+header{padding:24px 0 22px;border-bottom:1px solid var(--line);justify-content:space-between}
+.logo{width:43px;display:flex}.logo svg{width:100%}
+.brand{font-size:21px;font-weight:740;letter-spacing:-1px}
+small,.minor{font-size:13px;color:var(--muted)}
+.tag{padding:6px 11px;border:1px solid #b0beca;border-radius:5px;font-size:13px;gap:8px;background:#fff;font-weight:600}
+.tag:before{content:"";width:8px;height:8px;background:#e9a23e;border-radius:50%}
+.heading{justify-content:space-between;flex-wrap:wrap;margin:26px 0 22px}
+h1{font-size:clamp(26px,3.5vw,40px);line-height:1.2;letter-spacing:-1.3px;margin:0 0 7px}
+p{margin:0}
+.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+input[type=radio]{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+label{border:1px solid #cfdae4;background:#fff;border-radius:9px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;min-height:56px;font-size:14px;color:#344b61;font-weight:600}
+label:hover{border-color:var(--blue)}
+label b{font-size:26px;letter-spacing:-.7px;line-height:1.1}
+#all:checked~.filters [for=all],#hold:checked~.filters [for=hold],#review:checked~.filters [for=review],#clear:checked~.filters [for=clear]{background:#143652;color:#fff;border-color:#143652}
+#all:focus-visible~.filters [for=all],#hold:focus-visible~.filters [for=hold],#review:focus-visible~.filters [for=review],#clear:focus-visible~.filters [for=clear]{outline:3px solid var(--blue);outline-offset:3px}
+#hold:checked~.list .row:not(.hold),#review:checked~.list .row:not(.review),#clear:checked~.list .row:not(.clear){display:none}
+.list{border:1px solid var(--line);background:#fff;border-radius:12px;overflow:hidden}
+.row,.columns{display:grid;grid-template-columns:minmax(160px,1.35fr) minmax(145px,1.05fr) minmax(125px,.85fr) minmax(230px,2.45fr);gap:22px;align-items:start;padding:19px 23px}
+.columns{background:#e8eef4;font-size:12px;letter-spacing:1px;font-weight:700;text-transform:uppercase;color:#40576c;padding-block:12px}
+.row{border-top:1px solid var(--line);break-inside:avoid}
+.row>div{min-width:0;overflow-wrap:anywhere}
+.row strong{font-weight:650;font-size:15px;display:block}
+.row small{margin-top:3px;display:block}
+.row .money,.columns div:nth-child(2){text-align:right}
+.flag{font-size:13px;display:inline-block;border-radius:5px;padding:4px 9px;font-weight:700}
+.hold .flag{color:#992918;background:#fdece9}
+.review .flag{color:#81500c;background:#fff1cb}
+.clear .flag{color:#116346;background:#e0f5ec}
+.evidence{font-size:14px;line-height:1.5;color:#253c50}
+.evidence p+p{margin-top:6px}
+.rule{color:#536b7e;margin-top:5px;font-size:12px}
+footer{align-items:start;margin:20px 0 0;justify-content:space-between;flex-wrap:wrap;gap:6px}
+footer strong{font-size:14px}
+.note{font-size:13px;line-height:1.55;color:#465d72;max-width:820px}
+.warning{margin-bottom:14px;padding:10px 16px;border-left:3px solid #cc840b;background:#fff5de;color:#653f09}
+.empty{display:none;padding:24px;text-align:center}
+#hold:checked~.list[data-hold="0"] .empty,#review:checked~.list[data-review="0"] .empty,#clear:checked~.list[data-clear="0"] .empty{display:block}
+@media(max-width:890px){
+main{padding-inline:18px}.columns{display:none}.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:17px;gap:10px 16px}.evidence{grid-column:1/-1}.row .money{grid-row:1;grid-column:2}.row .decision{grid-column:1/-1}.row:first-of-type{border-top:0}
+}
+@media(max-width:680px){
+main{padding-inline:14px}header{padding:16px 0}.logo{width:34px}.group{gap:7px}.brand{font-size:18px}.tag{font-size:11px;padding:6px 8px;gap:5px}.tag:before{width:6px;height:6px}.heading{margin:21px 0 18px}.filters{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}label{padding:10px 12px;font-size:13px;min-height:48px}label b{font-size:22px}.row strong{font-size:14px}small,.row small{font-size:12px}.minor{font-size:13px}
+}
+@media(max-width:350px){.tag:before{display:none}.tag{padding:5px}.brand{font-size:16px}.logo{width:27px}.group{gap:5px}}
+@media print{
+body{background:white;font-size:10pt}main{padding:0}.row{display:grid!important;break-inside:avoid}.filters,.empty{display:none!important}.list{overflow:visible}.row,.columns{padding:12px 8px}.columns{display:none}header{padding:12px 0}
+}
+</style></head>
+<body><main>
+<header><div class="group"><div class="logo"><svg viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#112f4a"/><path fill="#fff" d="M22 15h37l14 14v47l-7-4-7 4-7-4-8 4-7-4-7 4-8-4z"/><path fill="#8ca8ca" d="M58 15v16h15z"/><path fill="none" stroke="#184267" stroke-linecap="round" stroke-width="5" d="M33 32h12M33 44h27M33 56h9"/><circle cx="67" cy="65" r="19" fill="#56e0b4" stroke="#112f4a" stroke-width="4"/><path d="m59 65 5 5 10-11" fill="none" stroke="#112f4a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="brand">InvoiceTrax</span></div>
+<div class="tag">Human review required</div></header>
+<div class="heading"><div><h1>Invoice review</h1><p class="minor">Printed amounts preserved &nbsp;·&nbsp; 2 register rows compared</p></div>
+<span class="minor">Highest priority first</span></div>
+
+<section aria-label="Filter invoices by finding"><input type="radio" name="view" id="all" checked><input type="radio" name="view" id="hold"><input type="radio" name="view" id="review"><input type="radio" name="view" id="clear">
+<div class="filters"><label for="all">All invoices<b>4</b></label><label for="hold">Hold<b>2</b></label><label for="review">Review<b>1</b></label><label for="clear">No flags<b>1</b></label></div>
+<div class="list" data-hold="2" data-review="1" data-clear="1">
+<div class="columns"><div>Invoice</div><div>Printed total</div><div>Finding</div><div>Evidence</div></div>
+<article class="row hold">
+          <div><strong>Cobalt Print</strong>
+          <small>B01 &middot; CP-104</small>
+          <small>2026-04-02</small></div>
+          <div class="money"><strong>EUR 1080.00</strong>
+          <small>Net 900.00</small><small>Tax 180.00</small></div>
+          <div class="decision"><span class="flag">Hold</span></div>
+          <div class="evidence"><p>Same supplier and invoice number as history row H01. Reference cp-104.</p><div class="rule">Checked &middot; total</div></div></article><article class="row hold">
+          <div><strong>Juniper Freight</strong>
+          <small>B02 &middot; JF-208</small>
+          <small>2026-04-08</small></div>
+          <div class="money"><strong>EUR 298.00</strong>
+          <small>Net 240.00</small><small>Tax 48.00</small></div>
+          <div class="decision"><span class="flag">Hold</span></div>
+          <div class="evidence"><p>Net plus tax expected EUR 288.00, printed 298.00 (+10.00).</p><div class="rule">Checked &middot; total</div></div></article><article class="row review">
+          <div><strong>Slate Studio</strong>
+          <small>B03 &middot; SS-990</small>
+          <small>2026-04-10</small></div>
+          <div class="money"><strong>EUR 180.00</strong>
+          <small>Net 150.00</small><small>Tax 30.00</small></div>
+          <div class="decision"><span class="flag">Review</span></div>
+          <div class="evidence"><p>Same supplier, date, currency and total as history row H02. Reference SS-980.</p><div class="rule">Checked &middot; total</div></div></article><article class="row clear">
+          <div><strong>Orchard Paper</strong>
+          <small>B04 &middot; OP-122</small>
+          <small>2026-04-12</small></div>
+          <div class="money"><strong>EUR 96.00</strong>
+          <small>Net 80.00</small><small>Tax 16.00</small></div>
+          <div class="decision"><span class="flag">No flags</span></div>
+          <div class="evidence"><p>No issues in the checks performed.</p><div class="rule">Checked &middot; total, tax rate, 1 line, subtotal</div></div></article>
+<p class="empty">No invoices in this group.</p></div></section>
+<footer><strong>Review each original before making a decision.</strong><small>InvoiceTrax &nbsp; / &nbsp; 1.0</small>
+<p class="note">Matches are leads for review. A clean row only reflects the checks and records supplied. Nothing was approved, posted or paid. Printing includes every row.</p></footer>
+</main></body></html>
