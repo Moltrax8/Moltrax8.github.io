@@ -1155,6 +1155,18 @@
           "required": false
         },
         {
+          "name": "siteUrl",
+          "label": "Website or app address (https, optional)",
+          "widget": "string",
+          "required": false
+        },
+        {
+          "name": "siteLabel",
+          "label": "Website button text (empty: Open website)",
+          "widget": "string",
+          "required": false
+        },
+        {
           "name": "image",
           "label": "Project cover (optional)",
           "widget": "image",
