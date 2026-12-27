@@ -26,7 +26,7 @@
   "collections": [
     {
       "name": "site_text",
-      "label": "Pages, text & appearance",
+      "label": "Homepage & pages",
       "files": [
         {
           "name": "site",
@@ -189,6 +189,27 @@
           "preview_path": "/",
           "fields": [
             {
+              "name": "selectedProjects",
+              "label": "Selected work",
+              "label_singular": "Project",
+              "widget": "list",
+              "required": false,
+              "max": 8,
+              "field": {
+                "name": "project",
+                "label": "Project",
+                "widget": "relation",
+                "collection": "projects",
+                "search_fields": [
+                  "title"
+                ],
+                "display_fields": [
+                  "title"
+                ],
+                "value_field": "slug"
+              }
+            },
+            {
               "name": "showHero",
               "label": "Show Hero",
               "required": false,
@@ -268,23 +289,6 @@
               "required": false,
               "widget": "boolean",
               "default": true
-            },
-            {
-              "name": "selectedProjects",
-              "label": "Selected work",
-              "label_singular": "Project",
-              "widget": "list",
-              "required": false,
-              "max": 8,
-              "field": {
-                "name": "project",
-                "label": "Project",
-                "widget": "relation",
-                "collection": "projects",
-                "search_fields": ["title"],
-                "display_fields": ["title"],
-                "value_field": "slug"
-              }
             },
             {
               "name": "projectsKicker",
