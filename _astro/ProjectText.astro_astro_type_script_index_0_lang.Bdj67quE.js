@@ -1,0 +1,1 @@
+import{r as e,t}from"./liveGames.CsXJQQob.js";var n=document.querySelectorAll(`[data-games-fact]`),r=document.querySelector(`[data-cabinet]`)??n[0];n.length&&r&&t(r,t=>{for(let r of n){let n=e(r.dataset.gamesFact,t);r.textContent!==n&&(r.textContent=n)}});
