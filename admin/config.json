@@ -270,6 +270,23 @@
               "default": true
             },
             {
+              "name": "selectedProjects",
+              "label": "Selected work",
+              "label_singular": "Project",
+              "widget": "list",
+              "required": false,
+              "max": 8,
+              "field": {
+                "name": "project",
+                "label": "Project",
+                "widget": "relation",
+                "collection": "projects",
+                "search_fields": ["title"],
+                "display_fields": ["title"],
+                "value_field": "slug"
+              }
+            },
+            {
               "name": "projectsKicker",
               "label": "Projects Kicker",
               "required": false,
@@ -1129,12 +1146,6 @@
           "label": "Show project on website",
           "widget": "boolean",
           "default": true
-        },
-        {
-          "name": "homepageFeatured",
-          "label": "Show on homepage",
-          "widget": "boolean",
-          "default": false
         },
         {
           "name": "publicDetail",
